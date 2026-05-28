@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dathua | Métricas</title>
+    
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="../css/metricas.css">
+</head>
+<body>
+
+    <!-- SIDEBAR COMPONENT -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- LOADING STATE -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando métricas...</p>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="mainContent" style="display: none;">
+            
+            <!-- HEADER -->
+            <div class="page-header">
+                <div>
+                    <div class="breadcrumb">
+                        <a href="home_page.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Métricas</span>
+                    </div>
+                    <h1>
+                        <i class="fas fa-chart-line"></i>
+                        Métricas
+                    </h1>
+                    <p>Monitoreo en tiempo real de tu infraestructura</p>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshMetricsBtn" class="btn-secondary">
+                        <i class="fas fa-sync-alt"></i>
+                        Actualizar datos
+                    </button>
+                    <select id="timeRangeSelect" class="time-range-select">
+                        <option value="1h">Última hora</option>
+                        <option value="6h" selected>Últimas 6 horas</option>
+                        <option value="24h">Últimas 24 horas</option>
+                        <option value="7d">Últimos 7 días</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- KPIs GLOBALES -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Latencia promedio</span>
+                        <div class="kpi-icon orange">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="avgLatency">0</div>
+                    <div class="kpi-unit">ms</div>
+                    <div class="kpi-trend" id="latencyTrend">
+                        <i class="fas fa-arrow-down trend-up"></i>
+                        <span>Estable</span>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Tráfico total</span>
+                        <div class="kpi-icon blue">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="totalTraffic">0</div>
+                    <div class="kpi-unit">MB/s</div>
+                    <div class="kpi-trend" id="trafficTrend">
+                        <i class="fas fa-arrow-up trend-up"></i>
+                        <span>+12%</span>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Pérdida de paquetes</span>
+                        <div class="kpi-icon red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="avgLoss">0</div>
+                    <div class="kpi-unit">%</div>
+                    <div class="kpi-trend" id="lossTrend">
+                        <i class="fas fa-arrow-up trend-down"></i>
+                        <span>-2%</span>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Disponibilidad</span>
+                        <div class="kpi-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="availability">99.9</div>
+                    <div class="kpi-unit">%</div>
+                    <div class="kpi-trend" id="availabilityTrend">
+                        <i class="fas fa-check-circle trend-up"></i>
+                        <span>SLA OK</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filters-bar">
+                <div class="filters-left">
+                    <div class="filter-group">
+                        <label>Sucursal:</label>
+                        <select id="sucursalFilter">
+                            <option value="all">Todas las sucursales</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Agente:</label>
+                        <select id="agenteFilter" disabled>
+                            <option value="all">Todos los agentes</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Métrica:</label>
+                        <select id="metricType">
+                            <option value="latency">Latencia (ms)</option>
+                            <option value="traffic">Tráfico (MB/s)</option>
+                            <option value="loss">Pérdida de paquetes (%)</option>
+                            <option value="jitter">Jitter (ms)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filters-right">
+                    <div class="last-update">
+                        <i class="fas fa-clock"></i>
+                        <span id="lastUpdate">Última actualización: --:--:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRÁFICA PRINCIPAL -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>
+                        <i class="fas fa-chart-line"></i>
+                        Evolución de métricas
+                    </h3>
+                    <div class="chart-legend" id="chartLegend"></div>
+                </div>
+                <canvas id="mainChart"></canvas>
+            </div>
+
+            <!-- ESTADÍSTICAS POR SUCURSAL -->
+            <div class="stats-section">
+                <div class="section-header">
+                    <h3>
+                        <i class="fas fa-building"></i>
+                        Rendimiento por sucursal
+                    </h3>
+                    <button id="exportDataBtn" class="btn-secondary-small">
+                        <i class="fas fa-download"></i>
+                        Exportar datos
+                    </button>
+                </div>
+                <div class="stats-grid" id="sucursalesStats">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+
+            <!-- TOP AGENTES -->
+            <div class="top-agents-section">
+                <div class="section-header">
+                    <h3>
+                        <i class="fas fa-trophy"></i>
+                        Top agentes - Mejor rendimiento
+                    </h3>
+                </div>
+                <div class="top-agents-grid" id="topAgents">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+
+            <!-- TABLA DE MÉTRICAS DETALLADAS -->
+            <div class="metrics-table-container">
+                <div class="section-header">
+                    <h3>
+                        <i class="fas fa-table"></i>
+                        Historial de métricas
+                    </h3>
+                </div>
+                <div class="table-wrapper">
+                    <table class="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha/Hora</th>
+                                <th>Sucursal</th>
+                                <th>Agente</th>
+                                <th>Latencia (ms)</th>
+                                <th>Tráfico (MB/s)</th>
+                                <th>Pérdida (%)</th>
+                                <th>Jitter (ms)</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metricsTableBody">
+                            <!-- Datos dinámicos -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL DE EXPORTACIÓN -->
+    <div id="exportModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-download"></i> Exportar datos</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Selecciona el formato para exportar:</p>
+                <div class="export-options">
+                    <button id="exportCSV" class="btn-export">
+                        <i class="fas fa-file-csv"></i>
+                        CSV
+                    </button>
+                    <button id="exportJSON" class="btn-export">
+                        <i class="fas fa-code"></i>
+                        JSON
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" style="display: none;">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="../js/loadSidebar.js"></script>
+    <script type="module" src="../js-design/metricas.js"></script>
+</body>
+</html>

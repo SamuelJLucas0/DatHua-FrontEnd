@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dathua | Gestión de Sucursales</title>
+    
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CHART.JS para gráficas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="../css/sucursales.css">
+</head>
+<body>
+
+    <!-- SIDEBAR COMPONENT -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- LOADING STATE -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando sucursales...</p>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="mainContent" style="display: none;">
+            
+            <!-- HEADER -->
+            <div class="page-header">
+                <div>
+                    <div class="breadcrumb">
+                        <a href="home_page.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Sucursales</span>
+                    </div>
+                    <h1>
+                        <i class="fas fa-building"></i>
+                        Sucursales
+                    </h1>
+                    <p>Gestiona todas tus sedes y visualiza su estado operativo</p>
+                </div>
+                <button id="createSucursalBtn" class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Nueva sucursal
+                </button>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Total</span>
+                        <div class="kpi-icon blue">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="totalSucursales">0</div>
+                    <div class="kpi-label">Sucursales registradas</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Normal</span>
+                        <div class="kpi-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="sucursalesNormal">0</div>
+                    <div class="kpi-label">Operación normal</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Advertencia</span>
+                        <div class="kpi-icon orange">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="sucursalesAdvertencia">0</div>
+                    <div class="kpi-label">Con anomalías</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Crítico</span>
+                        <div class="kpi-icon red">
+                            <i class="fas fa-circle-exclamation"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="sucursalesCritico">0</div>
+                    <div class="kpi-label">Fuera de servicio</div>
+                </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filters-bar">
+                <div class="filters-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar sucursal por nombre o ubicación...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Estado:</label>
+                        <select id="statusFilter">
+                            <option value="all">Todos</option>
+                            <option value="Normal">🟢 Normal</option>
+                            <option value="Advertencia">🟡 Advertencia</option>
+                            <option value="Critico">🔴 Crítico</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filters-right">
+                    <button id="refreshBtn" class="btn-icon-only">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE SUCURSALES -->
+            <div id="sucursalesGrid" class="sucursales-grid">
+                <!-- Las tarjetas se cargarán dinámicamente -->
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-card">
+                    <div class="empty-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h2>No hay sucursales configuradas</h2>
+                    <p>Comienza creando tu primera sucursal para comenzar el monitoreo</p>
+                    <button class="btn-primary" onclick="document.getElementById('createSucursalBtn').click()">
+                        <i class="fas fa-plus"></i>
+                        Crear primera sucursal
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Confirmar eliminación</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">¿Estás seguro de eliminar esta sucursal?</p>
+                <p class="modal-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Esta acción eliminará permanentemente la sucursal y TODOS sus agentes asociados.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancelBtn" class="btn-secondary">Cancelar</button>
+                <button id="modalConfirmBtn" class="btn-danger">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="toast" style="display: none;">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- SIDEBAR LOADER -->
+    <script src="../js/loadSidebar.js"></script>
+    
+    <!-- PAGE LOGIC -->
+    <script type="module" src="../js-design/sucursales.js"></script>
+
+</body>
+</html>

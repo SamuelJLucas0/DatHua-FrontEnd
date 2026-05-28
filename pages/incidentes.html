@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dathua | Incidentes</title>
+    
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="../css/incidentes.css">
+</head>
+<body>
+
+    <!-- SIDEBAR COMPONENT -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- LOADING STATE -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando incidentes...</p>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="mainContent" style="display: none;">
+            
+            <!-- HEADER -->
+            <div class="page-header">
+                <div>
+                    <div class="breadcrumb">
+                        <a href="home_page.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Incidentes</span>
+                    </div>
+                    <h1>
+                        <i class="fas fa-triangle-exclamation"></i>
+                        Incidentes
+                    </h1>
+                    <p>Monitoreo de eventos y alertas en tu infraestructura</p>
+                </div>
+                <div class="header-actions">
+                    <button id="acknowledgeAllBtn" class="btn-secondary">
+                        <i class="fas fa-check-double"></i>
+                        Marcar todos como leídos
+                    </button>
+                    <button id="refreshIncidentsBtn" class="btn-primary">
+                        <i class="fas fa-sync-alt"></i>
+                        Actualizar
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPIs DE INCIDENTES -->
+            <div class="kpi-grid">
+                <div class="kpi-card critical">
+                    <div class="kpi-header">
+                        <span>Críticos</span>
+                        <div class="kpi-icon red">
+                            <i class="fas fa-circle-exclamation"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="criticalCount">0</div>
+                    <div class="kpi-label">Requieren atención inmediata</div>
+                </div>
+                
+                <div class="kpi-card warning">
+                    <div class="kpi-header">
+                        <span>Advertencias</span>
+                        <div class="kpi-icon orange">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="warningCount">0</div>
+                    <div class="kpi-label">Monitorear de cerca</div>
+                </div>
+                
+                <div class="kpi-card info">
+                    <div class="kpi-header">
+                        <span>Informativos</span>
+                        <div class="kpi-icon blue">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="infoCount">0</div>
+                    <div class="kpi-label">Eventos normales</div>
+                </div>
+                
+                <div class="kpi-card resolved">
+                    <div class="kpi-header">
+                        <span>Resueltos</span>
+                        <div class="kpi-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="resolvedCount">0</div>
+                    <div class="kpi-label">Últimas 24 horas</div>
+                </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filters-bar">
+                <div class="filters-left">
+                    <div class="filter-group">
+                        <label>Estado:</label>
+                        <select id="statusFilter">
+                            <option value="all">Todos</option>
+                            <option value="activo">Activos</option>
+                            <option value="resuelto">Resueltos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Severidad:</label>
+                        <select id="severityFilter">
+                            <option value="all">Todas</option>
+                            <option value="critico">Crítico</option>
+                            <option value="advertencia">Advertencia</option>
+                            <option value="info">Informativo</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sucursal:</label>
+                        <select id="sucursalFilter">
+                            <option value="all">Todas</option>
+                        </select>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar incidente...">
+                    </div>
+                </div>
+                <div class="filters-right">
+                    <div class="last-update">
+                        <i class="fas fa-clock"></i>
+                        <span id="lastUpdate">Última actualización: --:--:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LISTA DE INCIDENTES -->
+            <div class="incidents-list" id="incidentsList">
+                <!-- Incidentes cargados dinámicamente -->
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-card">
+                    <div class="empty-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>¡Todo en orden!</h2>
+                    <p>No hay incidentes activos en este momento</p>
+                    <button class="btn-primary" id="viewHistoryBtn">
+                        <i class="fas fa-history"></i>
+                        Ver historial
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL DE DETALLE DE INCIDENTE -->
+    <div id="incidentModal" class="modal" style="display: none;">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="modalTitle">
+                    <i class="fas fa-circle-exclamation"></i>
+                    Detalle del incidente
+                </h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="incidentModalBody">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="modal-footer">
+                <button id="closeModalBtn" class="btn-secondary">Cerrar</button>
+                <button id="resolveIncidentBtn" class="btn-primary">
+                    <i class="fas fa-check"></i>
+                    Marcar como resuelto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Confirmar acción</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">¿Estás seguro de marcar todos los incidentes como resueltos?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancelBtn" class="btn-secondary">Cancelar</button>
+                <button id="modalConfirmBtn" class="btn-primary">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" style="display: none;">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="../js/loadSidebar.js"></script>
+    <script type="module" src="../js-design/incidentes.js"></script>
+</body>
+</html>

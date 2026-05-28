@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dathua | Network Intelligence Platform</title>
+    <meta http-equiv="refresh" content="0; url=./login.html">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .redirect-container {
+            text-align: center;
+            color: white;
+        }
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        .logo span:first-child { color: #ff6b35; }
+        .logo span:last-child { color: white; }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,107,53,0.3);
+            border-top-color: #ff6b35;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        p { color: #9ca3af; }
+    </style>
+</head>
+<body>
+    <div class="redirect-container">
+        <div class="logo">
+            <span>DAT</span><span>HUA</span>
+        </div>
+        <div class="spinner"></div>
+        <p>Redirigiendo a la plataforma...</p>
+        <p><small>Si no eres redirigido, <a href="./login.html" style="color:#ff6b35;">haz clic aquí</a></small></p>
+    </div>
+</body>
+</html>

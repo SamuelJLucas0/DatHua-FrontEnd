@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dathua | Configuración</title>
+    
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="../css/configuracion.css">
+</head>
+<body>
+
+    <!-- SIDEBAR COMPONENT -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- HEADER -->
+        <div class="page-header">
+            <div>
+                <div class="breadcrumb">
+                    <a href="home_page.html">Dashboard</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Configuración</span>
+                </div>
+                <h1>
+                    <i class="fas fa-gear"></i>
+                    Configuración
+                </h1>
+                <p>Gestiona tu perfil y preferencias de la plataforma</p>
+            </div>
+        </div>
+
+        <!-- TABS DE NAVEGACIÓN -->
+        <div class="settings-tabs">
+            <button class="tab-btn active" data-tab="profile">
+                <i class="fas fa-user-circle"></i>
+                Perfil
+            </button>
+            <button class="tab-btn" data-tab="security">
+                <i class="fas fa-shield-alt"></i>
+                Seguridad
+            </button>
+            <button class="tab-btn" data-tab="preferences">
+                <i class="fas fa-sliders-h"></i>
+                Preferencias
+            </button>
+            <button class="tab-btn" data-tab="notifications">
+                <i class="fas fa-bell"></i>
+                Notificaciones
+            </button>
+            <button class="tab-btn" data-tab="about">
+                <i class="fas fa-info-circle"></i>
+                Acerca de
+            </button>
+        </div>
+
+        <!-- CONTENIDO DE TABS -->
+        <div class="settings-content">
+            
+            <!-- TAB: PERFIL -->
+            <div id="profileTab" class="tab-pane active">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h2>
+                            <i class="fas fa-user-circle"></i>
+                            Información personal
+                        </h2>
+                        <p>Actualiza tus datos personales y de contacto</p>
+                    </div>
+                    
+                    <form id="profileForm" class="settings-form">
+                        <div class="avatar-section">
+                            <div class="avatar-preview">
+                                <div class="avatar-large">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <button type="button" class="btn-secondary-small" id="changeAvatarBtn">
+                                    <i class="fas fa-camera"></i>
+                                    Cambiar avatar
+                                </button>
+                            </div>
+                            <div class="avatar-info">
+                                <h3 id="profileName">Cargando...</h3>
+                                <p id="profileEmail">usuario@ejemplo.com</p>
+                                <span class="role-badge" id="profileRole">Administrador</span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="fullName">
+                                    <i class="fas fa-user"></i>
+                                    Nombre completo
+                                </label>
+                                <input type="text" id="fullName" placeholder="Tu nombre completo">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="displayName">
+                                    <i class="fas fa-tag"></i>
+                                    Nombre para mostrar
+                                </label>
+                                <input type="text" id="displayName" placeholder="Cómo quieres que te llamen">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    Correo electrónico
+                                </label>
+                                <input type="email" id="email" placeholder="tu@email.com">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i>
+                                    Teléfono
+                                </label>
+                                <input type="tel" id="phone" placeholder="+52 55 1234 5678">
+                            </div>
+                            
+                            <div class="input-group full-width">
+                                <label for="bio">
+                                    <i class="fas fa-align-left"></i>
+                                    Biografía
+                                </label>
+                                <textarea id="bio" rows="3" placeholder="Cuéntanos sobre ti..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancelProfileBtn">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i>
+                                Guardar cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB: SEGURIDAD -->
+            <div id="securityTab" class="tab-pane" style="display: none;">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h2>
+                            <i class="fas fa-shield-alt"></i>
+                            Seguridad
+                        </h2>
+                        <p>Gestiona la seguridad de tu cuenta</p>
+                    </div>
+                    
+                    <form id="securityForm" class="settings-form">
+                        <div class="form-grid">
+                            <div class="input-group full-width">
+                                <label for="currentPassword">
+                                    <i class="fas fa-lock"></i>
+                                    Contraseña actual
+                                </label>
+                                <input type="password" id="currentPassword" placeholder="Ingresa tu contraseña actual">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="newPassword">
+                                    <i class="fas fa-key"></i>
+                                    Nueva contraseña
+                                </label>
+                                <input type="password" id="newPassword" placeholder="Nueva contraseña">
+                                <small class="input-hint">Mínimo 8 caracteres</small>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="confirmPassword">
+                                    <i class="fas fa-check-circle"></i>
+                                    Confirmar nueva contraseña
+                                </label>
+                                <input type="password" id="confirmPassword" placeholder="Confirma tu nueva contraseña">
+                            </div>
+                        </div>
+                        
+                        <div class="security-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Último cambio de contraseña</strong>
+                                    <p id="lastPasswordChange">Hace 30 días</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-history"></i>
+                                <div>
+                                    <strong>Último inicio de sesión</strong>
+                                    <p id="lastLogin">Hoy, 08:00 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancelSecurityBtn">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i>
+                                Actualizar contraseña
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="danger-zone">
+                        <h3>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Zona de peligro
+                        </h3>
+                        <p>Acciones irreversibles</p>
+                        <div class="danger-actions">
+                            <button id="deleteAccountBtn" class="btn-danger">
+                                <i class="fas fa-trash-alt"></i>
+                                Eliminar mi cuenta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: PREFERENCIAS -->
+            <div id="preferencesTab" class="tab-pane" style="display: none;">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h2>
+                            <i class="fas fa-sliders-h"></i>
+                            Preferencias
+                        </h2>
+                        <p>Personaliza tu experiencia en la plataforma</p>
+                    </div>
+                    
+                    <div class="preferences-list">
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h4>
+                                    <i class="fas fa-moon"></i>
+                                    Modo oscuro
+                                </h4>
+                                <p>Alternar entre tema claro y oscuro</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h4>
+                                    <i class="fas fa-chart-line"></i>
+                                    Actualización automática
+                                </h4>
+                                <p>Actualizar datos del dashboard automáticamente</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="autoRefreshToggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <h4>
+                                    <i class="fas fa-compress"></i>
+                                    Sidebar colapsable
+                                </h4>
+                                <p>Colapsar el sidebar automáticamente en pantallas pequeñas</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="collapsibleSidebarToggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="preference-section">
+                        <h3>Idioma</h3>
+                        <div class="language-selector">
+                            <button class="lang-btn active" data-lang="es">
+                                <i class="fas fa-flag"></i>
+                                Español
+                            </button>
+                            <button class="lang-btn" data-lang="en">
+                                <i class="fas fa-flag"></i>
+                                English
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="preference-section">
+                        <h3>Zona horaria</h3>
+                        <select id="timezone" class="timezone-select">
+                            <option value="America/Mexico_City">Ciudad de México (GMT-6)</option>
+                            <option value="America/Los_Angeles">Los Ángeles (GMT-8)</option>
+                            <option value="America/New_York">Nueva York (GMT-5)</option>
+                            <option value="Europe/Madrid">Madrid (GMT+1)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button id="savePreferencesBtn" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar preferencias
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: NOTIFICACIONES -->
+            <div id="notificationsTab" class="tab-pane" style="display: none;">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h2>
+                            <i class="fas fa-bell"></i>
+                            Notificaciones
+                        </h2>
+                        <p>Configura qué notificaciones quieres recibir</p>
+                    </div>
+                    
+                    <div class="notifications-list">
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>
+                                    <i class="fas fa-building"></i>
+                                    Alertas de sucursales
+                                </h4>
+                                <p>Recibir notificaciones cuando una sucursal cambie de estado</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="sucursalAlerts" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>
+                                    <i class="fas fa-microchip"></i>
+                                    Alertas de agentes
+                                </h4>
+                                <p>Recibir notificaciones cuando un agente se desconecte</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="agenteAlerts" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>
+                                    <i class="fas fa-chart-line"></i>
+                                    Reportes de métricas
+                                </h4>
+                                <p>Recibir reportes periódicos de rendimiento</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="metricReports">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>
+                                    <i class="fas fa-envelope"></i>
+                                    Notificaciones por correo
+                                </h4>
+                                <p>Recibir notificaciones también por correo electrónico</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="preference-section">
+                        <h3>Frecuencia de reportes</h3>
+                        <select id="reportFrequency" class="timezone-select">
+                            <option value="daily">Diario</option>
+                            <option value="weekly" selected>Semanal</option>
+                            <option value="monthly">Mensual</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button id="saveNotificationsBtn" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar notificaciones
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: ACERCA DE -->
+            <div id="aboutTab" class="tab-pane" style="display: none;">
+                <div class="settings-card about-card">
+                    <div class="about-header">
+                        <div class="about-logo">
+                            <span>DAT</span><span>HUA</span>
+                        </div>
+                        <h2>Dathua Network Intelligence Platform</h2>
+                        <p>Versión 1.0.0</p>
+                    </div>
+                    
+                    <div class="about-info">
+                        <div class="info-grid-about">
+                            <div class="info-about-item">
+                                <i class="fas fa-code-branch"></i>
+                                <div>
+                                    <strong>Estado del sistema</strong>
+                                    <p class="status-online">
+                                        <i class="fas fa-circle"></i>
+                                        Todos los servicios operativos
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="info-about-item">
+                                <i class="fas fa-microchip"></i>
+                                <div>
+                                    <strong>API Version</strong>
+                                    <p>v1.0.0</p>
+                                </div>
+                            </div>
+                            <div class="info-about-item">
+                                <i class="fas fa-database"></i>
+                                <div>
+                                    <strong>Base de datos</strong>
+                                    <p>MySQL</p>
+                                </div>
+                            </div>
+                            <div class="info-about-item">
+                                <i class="fas fa-cloud"></i>
+                                <div>
+                                    <strong>Infraestructura</strong>
+                                    <p>Azure Functions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-features">
+                        <h3>Características principales</h3>
+                        <div class="features-list-about">
+                            <div class="feature-about">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Monitoreo en tiempo real</span>
+                            </div>
+                            <div class="feature-about">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Gestión de sucursales</span>
+                            </div>
+                            <div class="feature-about">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Control de agentes</span>
+                            </div>
+                            <div class="feature-about">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Alertas inteligentes</span>
+                            </div>
+                            <div class="feature-about">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Reportes automatizados</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-footer">
+                        <p>© 2024 Dathua. Todos los derechos reservados.</p>
+                        <div class="about-links">
+                            <a href="#">Términos de servicio</a>
+                            <a href="#">Política de privacidad</a>
+                            <a href="#">Soporte técnico</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODALES -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Confirmar acción</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">¿Estás seguro de realizar esta acción?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancelBtn" class="btn-secondary">Cancelar</button>
+                <button id="modalConfirmBtn" class="btn-danger">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" style="display: none;">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="../js/loadSidebar.js"></script>
+    <script type="module" src="../js-design/configuracion.js"></script>
+</body>
+</html>

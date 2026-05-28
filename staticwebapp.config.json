@@ -1,0 +1,29 @@
+{
+    "navigationFallback": {
+        "rewrite": "/index.html",
+        "exclude": ["/images/*.{png,jpg,gif}", "/css/*", "/js/*", "/components/*", "/js-design/*"]
+    },
+    "routes": [
+        {
+            "route": "/",
+            "rewrite": "/index.html"
+        },
+        {
+            "route": "/login",
+            "rewrite": "/login.html"
+        },
+        {
+            "route": "/register",
+            "rewrite": "/register.html"
+        },
+        {
+            "route": "/home",
+            "rewrite": "/pages/home_page.html"
+        }
+    ],
+    "mimeTypes": {
+        ".css": "text/css",
+        ".js": "application/javascript",
+        ".html": "text/html"
+    }
+}

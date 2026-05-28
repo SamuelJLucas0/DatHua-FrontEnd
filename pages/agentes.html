@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dathua | Gestión de Agentes</title>
+    
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="../css/agentes.css">
+</head>
+<body>
+
+    <!-- SIDEBAR COMPONENT -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- LOADING STATE -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando agentes de monitoreo...</p>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="mainContent" style="display: none;">
+            
+            <!-- HEADER -->
+            <div class="page-header">
+                <div>
+                    <div class="breadcrumb">
+                        <a href="home_page.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Agentes</span>
+                    </div>
+                    <h1>
+                        <i class="fas fa-microchip"></i>
+                        Agentes de monitoreo
+                    </h1>
+                    <p>Gestiona todos los agentes de red distribuidos en tus sucursales</p>
+                </div>
+                <button id="createAgentBtn" class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Nuevo agente
+                </button>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Total</span>
+                        <div class="kpi-icon blue">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="totalAgentes">0</div>
+                    <div class="kpi-label">Agentes desplegados</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Activos</span>
+                        <div class="kpi-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="agentesActivos">0</div>
+                    <div class="kpi-label">En línea</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Advertencia</span>
+                        <div class="kpi-icon orange">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="agentesAdvertencia">0</div>
+                    <div class="kpi-label">Con anomalías</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Inactivos</span>
+                        <div class="kpi-icon gray">
+                            <i class="fas fa-power-off"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="agentesInactivos">0</div>
+                    <div class="kpi-label">Desconectados</div>
+                </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filters-bar">
+                <div class="filters-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar agente por nombre o IP...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Estado:</label>
+                        <select id="statusFilter">
+                            <option value="all">Todos</option>
+                            <option value="Activo">🟢 Activos</option>
+                            <option value="Advertencia">🟡 Advertencia</option>
+                            <option value="Inactivo">⚪ Inactivos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sucursal:</label>
+                        <select id="sucursalFilter">
+                            <option value="all">Todas las sucursales</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filters-right">
+                    <button id="refreshBtn" class="btn-icon-only">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TABLA DE AGENTES -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="table-row header-row">
+                        <div class="col-status">Estado</div>
+                        <div class="col-name">Nombre</div>
+                        <div class="col-ip">Dirección IP</div>
+                        <div class="col-sucursal">Sucursal</div>
+                        <div class="col-location">Ubicación</div>
+                        <div class="col-created">Creado</div>
+                        <div class="col-actions">Acciones</div>
+                    </div>
+                </div>
+                <div id="agentesList" class="table-body">
+                    <!-- Los agentes se cargarán dinámicamente -->
+                </div>
+                <div id="emptyState" class="empty-state-table" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>No hay agentes configurados</h3>
+                    <p>Comienza agregando tu primer agente de monitoreo</p>
+                    <button class="btn-primary" onclick="document.getElementById('createAgentBtn').click()">
+                        <i class="fas fa-plus"></i>
+                        Crear primer agente
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Confirmar eliminación</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">¿Estás seguro de eliminar este agente?</p>
+                <p class="modal-warning">Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancelBtn" class="btn-secondary">Cancelar</button>
+                <button id="modalConfirmBtn" class="btn-danger">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="toast" style="display: none;">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- SIDEBAR LOADER -->
+    <script src="../js/loadSidebar.js"></script>
+    
+    <!-- PAGE LOGIC -->
+    <script type="module" src="../js-design/agentes.js"></script>
+
+</body>
+</html>

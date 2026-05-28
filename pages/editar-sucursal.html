@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dathua | Editar Sucursal</title>
+    
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="../css/editar-sucursal.css">
+</head>
+<body>
+
+    <!-- SIDEBAR COMPONENT -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- LOADING STATE -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando información de la sucursal...</p>
+        </div>
+
+        <!-- FORMULARIO (oculto inicialmente) -->
+        <div id="formContent" style="display: none;">
+            
+            <!-- HEADER -->
+            <div class="form-header">
+                <div>
+                    <div class="breadcrumb">
+                        <a href="home_page.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <a href="sucursal-detalle.html?sucursalId=" id="breadcrumbDetalle">Detalle</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Editar sucursal</span>
+                    </div>
+                    <h1>
+                        <i class="fas fa-pencil-alt"></i>
+                        Editar sucursal
+                    </h1>
+                    <p>Modifica la información de tu infraestructura</p>
+                </div>
+            </div>
+
+            <!-- FORMULARIO -->
+            <form id="editSucursalForm" class="edit-form">
+                
+                <!-- SUCURSAL ID (oculto) -->
+                <input type="hidden" id="sucursalId" name="sucursalId">
+
+                <div class="form-grid">
+                    
+                    <!-- NOMBRE -->
+                    <div class="input-group">
+                        <label for="name">
+                            <i class="fas fa-signature"></i>
+                            Nombre de sucursal *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Ej: Sucursal Centro" 
+                            required
+                        >
+                    </div>
+
+                    <!-- UBICACIÓN -->
+                    <div class="input-group">
+                        <label for="location">
+                            <i class="fas fa-location-dot"></i>
+                            Ubicación
+                        </label>
+                        <input 
+                            type="text" 
+                            id="location" 
+                            name="location" 
+                            placeholder="Ej: Ciudad de México"
+                        >
+                    </div>
+
+                    <!-- ESTADO -->
+                    <div class="input-group">
+                        <label for="status">
+                            <i class="fas fa-chart-line"></i>
+                            Estado de la sucursal
+                        </label>
+                        <select id="status" name="status">
+                            <option value="Normal">🟢 Normal</option>
+                            <option value="Advertencia">🟡 Advertencia</option>
+                            <option value="Critico">🔴 Crítico</option>
+                        </select>
+                    </div>
+
+                    <!-- DESCRIPCIÓN (full width) -->
+                    <div class="input-group full-width">
+                        <label for="description">
+                            <i class="fas fa-align-left"></i>
+                            Descripción
+                        </label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            rows="4"
+                            placeholder="Describe la sucursal, equipos principales, área operativa..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <!-- INFO ADICIONAL -->
+                <div class="info-card">
+                    <div class="info-header">
+                        <i class="fas fa-clock"></i>
+                        <span>Información adicional</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fecha de creación:</span>
+                        <span id="createdAt" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Última actualización:</span>
+                        <span id="updatedAt" class="info-value">-</span>
+                    </div>
+                </div>
+
+                <!-- BOTONES DE ACCIÓN -->
+                <div class="actions-container">
+                    <button type="button" class="btn-secondary" id="cancelBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-primary" id="saveBtn">
+                        <i class="fas fa-save"></i>
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Confirmar cambios</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">¿Estás seguro de guardar los cambios?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancelBtn" class="btn-secondary">Cancelar</button>
+                <button id="modalConfirmBtn" class="btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="toast" style="display: none;">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- SIDEBAR LOADER -->
+    <script src="../js/loadSidebar.js"></script>
+    
+    <!-- PAGE LOGIC -->
+    <script type="module" src="../js-design/editar-sucursal.js"></script>
+
+</body>
+</html>

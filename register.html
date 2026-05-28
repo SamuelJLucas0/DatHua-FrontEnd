@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Registro | Dathua</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/auth.css" />
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <!-- Logo Dathua -->
+            <div class="logo">
+                <div class="logo-text">
+                    <span>DAT</span><span>HUA</span>
+                </div>
+                <div class="logo-subtitle">
+                    Network Intelligence Platform
+                </div>
+            </div>
+
+            <h1 class="title">Crear cuenta</h1>
+
+            <p class="subtitle">
+                Regístrate para comenzar a monitorear tu infraestructura
+            </p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Nombre completo"
+                        required
+                    />
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Correo electrónico"
+                        required
+                    />
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Contraseña"
+                        required
+                    />
+                </div>
+
+                <button type="submit" class="auth-btn" id="registerBtn">
+                    <i class="fas fa-user-plus"></i>
+                    Crear cuenta
+                </button>
+
+                <div class="auth-switch">
+                    <span>¿Ya tienes una cuenta?</span>
+                    <a href="./login.html" class="auth-link">Iniciar sesión</a>
+                </div>
+
+            </form>
+
+            <p id="message" class="message"></p>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="./js/register.js"></script>
+
+</body>
+
+</html>

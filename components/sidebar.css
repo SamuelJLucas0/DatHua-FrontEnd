@@ -1,0 +1,136 @@
+.sidebar{
+    width:290px;
+    background:#121222;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:25px 20px;
+    border-right:1px solid #26263b;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:2.5rem;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span:first-child{
+    color:#ff6b35;
+}
+
+.logo-subtitle{
+    margin-top:10px;
+    color:#9ca3af;
+    font-size:.9rem;
+}
+
+.nav-menu{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.nav-btn{
+    width:100%;
+    border:none;
+    background:#1f1f33;
+    color:#d1d5db;
+    padding:16px 18px;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:1rem;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    transition:.25s;
+}
+
+.nav-btn:hover{
+    background:#2d2d46;
+    transform:translateX(5px);
+}
+
+.nav-btn.active{
+    background:linear-gradient(135deg,#ff6b35,#ff814f);
+    color:white;
+    box-shadow:0 10px 25px rgba(255,107,53,.3);
+}
+
+.sidebar-footer{
+    border-top:1px solid #2a2a40;
+    padding-top:20px;
+}
+
+.user-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.user-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#ff6b35;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:100px;
+        padding:20px 10px;
+    }
+
+    .logo-subtitle,
+    .nav-btn span,
+    .user-card div{
+        display:none;
+    }
+
+    .nav-btn{
+        justify-content:center;
+    }
+
+}
+
+.logout-btn {
+    width: 100%;
+    margin-top: 15px;
+    border: none;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    padding: 12px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: 0.25s;
+}
+
+.logout-btn:hover {
+    background: #ef4444;
+    color: white;
+    transform: translateX(5px);
+}
+
+@media(max-width: 900px) {
+    .logout-btn span {
+        display: none;
+    }
+    
+    .logout-btn {
+        justify-content: center;
+    }
+}
